@@ -1,0 +1,51 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QCSupervisor.Api", "src\QCSupervisor.Api\QCSupervisor.Api.csproj", "{1B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QCSupervisor.Ui", "src\QCSupervisor.Ui\QCSupervisor.Ui.csproj", "{2B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QCSupervisor.Domain", "src\QCSupervisor.Domain\QCSupervisor.Domain.csproj", "{3B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QCSupervisor.Application", "src\QCSupervisor.Application\QCSupervisor.Application.csproj", "{4B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QCSupervisor.Infrastructure", "src\QCSupervisor.Infrastructure\QCSupervisor.Infrastructure.csproj", "{5B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QCSupervisor.Infrastructure.Tests", "tests\QCSupervisor.Infrastructure.Tests\QCSupervisor.Infrastructure.Tests.csproj", "{6B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B8E2A4D-5B0C-438D-8E1E-5A6A1E3E2B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A0B5E0A5-5A9A-4F7C-8E1E-5A6A1E3E2B1B}
+	EndGlobalSection
+EndGlobal

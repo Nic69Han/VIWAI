@@ -1,0 +1,97 @@
+@page "/"
+@using Microsoft.AspNetCore.SignalR.Client
+@using QCSupervisor.Application.Dtos
+@using QCSupervisor.Ui.Services
+@inject ApiConfig ApiConfig
+@implements IAsyncDisposable
+
+<PageTitle>Dashboard</PageTitle>
+
+<h1>QC Supervisor Dashboard</h1>
+
+@if (_hubConnection is null)
+{
+    <p><em>Connecting to supervisor...</em></p>
+}
+else if (_hubConnection.State != HubConnectionState.Connected)
+{
+    <p><em>Connection lost. Attempting to reconnect...</em></p>
+}
+else if (latestKpi is null)
+{
+    <p><em>Waiting for first KPI update...</em></p>
+}
+else
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-header">Cadence</div>
+                    <div class="card-body">
+                        <h5 class="card-title">@latestKpi.InspectionsPerMinute.ToString("F0")</h5>
+                        <p class="card-text">articles/min</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-header">Total Inspectés</div>
+                    <div class="card-body">
+                        <h5 class="card-title">@latestKpi.TotalInspected</h5>
+                        <p class="card-text">articles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-danger mb-3">
+                    <div class="card-header">Total Rejetés</div>
+                    <div class="card-body">
+                        <h5 class="card-title">@latestKpi.TotalRejected</h5>
+                        <p class="card-text">articles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-header">Taux de Rejet</div>
+                    <div class="card-body">
+                        <h5 class="card-title">@latestKpi.RejectionRate.ToString("F2") %</h5>
+                        <p class="card-text">depuis le début</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private HubConnection? _hubConnection;
+    private KpiDto? latestKpi;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var hubUrl = $"{ApiConfig.BaseUrl}/kpihub";
+
+        _hubConnection = new HubConnectionBuilder()
+            .WithUrl(hubUrl)
+            .WithAutomaticReconnect()
+            .Build();
+
+        _hubConnection.On<KpiDto>("ReceiveKpiUpdate", (kpi) =>
+        {
+            latestKpi = kpi;
+            InvokeAsync(StateHasChanged);
+        });
+
+        await _hubConnection.StartAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hubConnection is not null)
+        {
+            await _hubConnection.DisposeAsync();
+        }
+    }
+}
